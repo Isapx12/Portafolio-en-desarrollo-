@@ -1,0 +1,1009 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KAIZEEN S.A.S. — Dirección Audiovisual & Contenido</title>
+<meta name="description" content="KAIZEEN S.A.S. — Fotografía, dirección audiovisual, edición de video y creación de contenido UGC.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400..700;1,400..700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<style>
+/* ============================================
+   TOKENS
+   ============================================ */
+:root{
+  --black:       #180507; /* Vino tinto profundo para el fondo principal */
+  --black-soft:  #2d0b11; /* Morado borgoña para secciones secundarias */
+  --charcoal:    #42151c; /* Borgoña más claro para contrastes */
+  --gold:        #f3e1d3; /* Color Piel base para textos destacados y acentos */
+  --gold-bright: #ffffff; /* Blanco puro para máxima iluminación */
+  --cream:       #f3e1d3; /* Color Piel para textos principales */
+  --cream-dim:   #c4aea0; /* Piel atenuado para textos secundarios */
+  --line:        rgba(243,225,211,0.15); /* Líneas sutiles en tono piel */
+
+  --display: 'Fraunces', Georgia, 'Times New Roman', serif;
+  --body:    'Inter', -apple-system, Helvetica, Arial, sans-serif;
+  --mono:    'JetBrains Mono', 'Courier New', monospace;
+
+  --container: 1180px;
+  --pad: clamp(24px, 6vw, 64px);
+}
+
+@media (prefers-reduced-motion: reduce){
+  *{ animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+}
+
+*{ margin:0; padding:0; box-sizing:border-box; }
+
+html{ scroll-behavior: smooth; }
+
+body{
+  background: var(--black);
+  color: var(--cream);
+  font-family: var(--body);
+  font-size: 16px;
+  line-height: 1.6;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+img{ max-width:100%; display:block; }
+
+a{ color: inherit; text-decoration: none; }
+
+::selection{ background: var(--gold); color: var(--black); }
+
+/* Film grain overlay */
+.grain{
+  position: fixed; inset:0; z-index: 999; pointer-events:none;
+  opacity: 0.04; mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.wrap{ max-width: var(--container); margin: 0 auto; padding-left: var(--pad); padding-right: var(--pad); }
+
+/* ============================================
+   NUEVAS ANIMACIONES (CSS Keyframes)
+   ============================================ */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeInDown {
+  from { opacity: 0; transform: translateY(-20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ============================================
+   FOCUS STATES (a11y)
+   ============================================ */
+a:focus-visible, button:focus-visible, summary:focus-visible{
+  outline: 2px solid var(--gold-bright);
+  outline-offset: 4px;
+  border-radius: 2px;
+}
+
+/* ============================================
+   HEADER / NAV
+   ============================================ */
+.site-header{
+  position: fixed; top:0; left:0; right:0; z-index: 500;
+  display:flex; align-items:center; justify-content:space-between;
+  padding: 22px var(--pad);
+  background: linear-gradient(to bottom, rgba(24,5,7,0.95), transparent);
+  transition: background 0.4s ease, padding 0.4s ease;
+  animation: fadeInDown 1s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+.site-header.scrolled{
+  background: rgba(45,11,17,0.94);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--line);
+  padding-top: 14px; padding-bottom: 14px;
+}
+
+.logo{
+  font-family: var(--display);
+  font-size: 1.3rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--cream);
+}
+.logo span{ color: var(--gold); }
+
+.nav-desktop{
+  display:flex; gap: 40px;
+  list-style:none;
+}
+.nav-desktop li {
+  opacity: 0;
+  animation: fadeInDown 1s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+.nav-desktop li:nth-child(1) { animation-delay: 0.1s; }
+.nav-desktop li:nth-child(2) { animation-delay: 0.2s; }
+.nav-desktop li:nth-child(3) { animation-delay: 0.3s; }
+.nav-desktop li:nth-child(4) { animation-delay: 0.4s; }
+.nav-desktop li:nth-child(5) { animation-delay: 0.5s; }
+
+.nav-desktop a{
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--cream-dim);
+  position: relative;
+  padding-bottom: 6px;
+  transition: color 0.3s ease;
+}
+.nav-desktop a::after{
+  content:'';
+  position:absolute; left:0; bottom:0;
+  width:0; height:1px; background: var(--gold);
+  transition: width 0.35s ease;
+}
+.nav-desktop a:hover, .nav-desktop a.active{ color: var(--gold-bright); }
+.nav-desktop a:hover::after, .nav-desktop a.active::after{ width:100%; }
+
+/* Hamburger */
+.burger{
+  display:none;
+  position: relative;
+  width: 32px; height: 22px;
+  background:none; border:none; cursor:pointer;
+  z-index: 600;
+}
+.burger span{
+  position:absolute; left:0; width:100%; height:2px;
+  background: var(--gold-bright);
+  transition: transform 0.35s cubic-bezier(.6,.05,.3,1), opacity 0.3s ease, top 0.35s ease;
+}
+.burger span:nth-child(1){ top:0; }
+.burger span:nth-child(2){ top:10px; }
+.burger span:nth-child(3){ top:20px; }
+
+.burger[aria-expanded="true"] span:nth-child(1){ top:10px; transform: rotate(45deg); }
+.burger[aria-expanded="true"] span:nth-child(2){ opacity:0; }
+.burger[aria-expanded="true"] span:nth-child(3){ top:10px; transform: rotate(-45deg); }
+
+/* Mobile overlay menu */
+.nav-mobile{
+  position: fixed; inset:0; z-index: 550;
+  background: var(--black-soft);
+  display:flex; flex-direction:column; align-items:center; justify-content:center;
+  gap: 28px;
+  clip-path: circle(0% at calc(100% - 40px) 40px);
+  transition: clip-path 0.6s cubic-bezier(.6,.05,.3,1);
+  visibility: hidden;
+}
+.nav-mobile.open{
+  clip-path: circle(150% at calc(100% - 40px) 40px);
+  visibility: visible;
+}
+.nav-mobile a{
+  font-family: var(--display);
+  font-size: 2rem;
+  color: var(--cream);
+  opacity:0;
+  transform: translateY(16px);
+  transition: opacity 0.4s ease, transform 0.4s ease;
+}
+.nav-mobile.open a{ opacity:1; transform: translateY(0); }
+.nav-mobile.open a:nth-child(1){ transition-delay: 0.15s; }
+.nav-mobile.open a:nth-child(2){ transition-delay: 0.22s; }
+.nav-mobile.open a:nth-child(3){ transition-delay: 0.29s; }
+.nav-mobile.open a:nth-child(4){ transition-delay: 0.36s; }
+.nav-mobile.open a:nth-child(5){ transition-delay: 0.43s; }
+.nav-mobile a:hover{ color: var(--gold); }
+
+/* ============================================
+   HERO ANIMADO
+   ============================================ */
+.hero{
+  position: relative;
+  min-height: 100vh;
+  display:flex; flex-direction:column; justify-content:center;
+  padding: 140px var(--pad) 80px;
+  overflow: hidden;
+}
+
+#droplet-canvas{
+  position:absolute; inset:0; z-index:0;
+  width:100%; height:100%;
+  opacity: 0.45;
+}
+
+.hero-content{ position:relative; z-index:2; }
+
+.eyebrow{
+  font-family: var(--mono);
+  font-size: 0.78rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--gold);
+  display:flex; align-items:center; gap: 12px;
+  margin-bottom: 28px;
+  animation: fadeInUp 1s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation-delay: 0.2s;
+}
+.eyebrow::before{
+  content:''; width:34px; height:1px; background: var(--gold);
+}
+
+.hero h1{
+  font-family: var(--display);
+  font-weight: 600;
+  font-size: clamp(2.6rem, 8vw, 6.4rem);
+  line-height: 0.98;
+  letter-spacing: -0.01em;
+  max-width: 14ch;
+  animation: fadeInUp 1s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation-delay: 0.4s;
+}
+.hero h1 em{
+  font-style: italic;
+  font-weight: 400;
+  color: var(--gold-bright);
+}
+
+.hero-sub{
+  margin-top: 28px;
+  max-width: 480px;
+  font-size: 1.05rem;
+  color: var(--cream-dim);
+  animation: fadeInUp 1s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation-delay: 0.6s;
+}
+
+.hero-actions{
+  margin-top: 44px;
+  display:flex; align-items:center; gap: 28px; flex-wrap:wrap;
+  animation: fadeInUp 1s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation-delay: 0.8s;
+}
+
+.btn-gold{
+  font-family: var(--mono);
+  font-size: 0.78rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  background: var(--gold);
+  color: var(--black);
+  padding: 16px 32px;
+  border-radius: 2px;
+  font-weight: 600;
+  transition: background 0.3s cubic-bezier(0.16, 1, 0.3, 1), transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s ease;
+  display:inline-block;
+}
+.btn-gold:hover{ background: var(--gold-bright); transform: translateY(-4px); box-shadow: 0 10px 20px rgba(0,0,0,0.3); }
+
+.link-ghost{
+  font-family: var(--mono);
+  font-size: 0.78rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--cream-dim);
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 4px;
+  transition: color 0.3s ease, border-color 0.3s ease, transform 0.3s ease;
+  display: inline-block;
+}
+.link-ghost:hover{ color: var(--gold-bright); border-color: var(--gold); transform: translateX(4px); }
+
+.hero-meta{
+  position:absolute; bottom: 40px; right: var(--pad);
+  z-index: 2;
+  font-family: var(--mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
+  color: var(--cream-dim);
+  text-align:right;
+  display: none;
+}
+@media (min-width: 760px){ .hero-meta{ display:block; } }
+
+/* ============================================
+   SECTION SHARED
+   ============================================ */
+section{ position:relative; padding: 120px var(--pad); }
+.section-head{ margin-bottom: 64px; max-width: 640px; }
+.section-tag{
+  font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.18em;
+  text-transform: uppercase; color: var(--gold); margin-bottom: 18px;
+  display:flex; align-items:center; gap:12px;
+}
+.section-tag::before{ content:''; width:24px; height:1px; background: var(--gold); }
+.section-head h2{
+  font-family: var(--display);
+  font-size: clamp(2rem, 4.2vw, 3.4rem);
+  font-weight: 600;
+  line-height: 1.08;
+}
+.section-head p{ margin-top: 18px; color: var(--cream-dim); max-width: 52ch; }
+
+.reveal{
+  opacity:0; transform: translateY(35px);
+  transition: opacity 1s cubic-bezier(0.16, 1, 0.3, 1), transform 1s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.reveal.in-view{ opacity:1; transform: translateY(0); }
+
+/* ============================================
+   ABOUT
+   ============================================ */
+.about{ background: var(--black-soft); border-top:1px solid var(--line); border-bottom:1px solid var(--line); }
+.about-grid{
+  display:grid; grid-template-columns: 1fr;
+  gap: 56px;
+}
+@media(min-width: 860px){ .about-grid{ grid-template-columns: 0.85fr 1.15fr; align-items:start; } }
+
+.about-frame{
+  aspect-ratio: 4/5;
+  background: var(--charcoal);
+  border: 1px solid var(--line);
+  position: relative;
+  overflow:hidden;
+  border-radius: 4px;
+}
+.about-frame::before{
+  content: 'SELF / 01';
+  position:absolute; top:16px; left:16px;
+  font-family: var(--mono); font-size: 0.68rem; letter-spacing: 0.1em;
+  color: var(--gold); opacity:0.7; z-index:2;
+}
+.about-frame .ph{
+  position:absolute; inset:0;
+  display:flex; align-items:center; justify-content:center;
+  color: var(--cream-dim); font-family: var(--mono); font-size: 0.75rem;
+  text-align:center; padding: 20px;
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+  background:
+    linear-gradient(135deg, rgba(243,225,211,0.08), transparent 60%),
+    repeating-linear-gradient(135deg, rgba(243,225,211,0.04) 0 2px, transparent 2px 14px);
+}
+.about-frame:hover .ph {
+  transform: scale(1.05);
+}
+
+.about-text p{ color: var(--cream-dim); margin-bottom: 20px; max-width: 56ch; }
+.about-text p strong{ color: var(--cream); font-weight: 600; }
+
+.skills-row{
+  margin-top: 36px;
+  display:flex; flex-wrap:wrap; gap: 10px;
+}
+.skill-chip{
+  font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.04em;
+  border: 1px solid var(--line); color: var(--cream-dim);
+  padding: 8px 16px; border-radius: 999px;
+  transition: border-color 0.3s ease, color 0.3s ease, background 0.3s ease;
+}
+.skill-chip:hover{ border-color: var(--gold); color: var(--gold-bright); background: rgba(243,225,211,0.05); }
+
+.stat-row{
+  margin-top: 48px;
+  display:grid; grid-template-columns: repeat(3, 1fr);
+  gap: 24px; padding-top: 32px; border-top: 1px solid var(--line);
+}
+.stat b{
+  display:block; font-family: var(--display); font-size: 2.2rem; color: var(--gold-bright);
+}
+.stat span{
+  font-family: var(--mono); font-size: 0.68rem; letter-spacing: 0.08em;
+  color: var(--cream-dim); text-transform: uppercase;
+}
+
+/* ============================================
+   WORK / TRABAJOS
+   ============================================ */
+.work-list{ display:flex; flex-direction:column; }
+.work-item{
+  border-top: 1px solid var(--line);
+  padding: 38px 0;
+  display:grid; grid-template-columns: 60px 1fr auto;
+  align-items:center; gap: 24px;
+  cursor: pointer;
+  transition: padding-left 0.4s cubic-bezier(0.16, 1, 0.3, 1), background 0.4s ease;
+  position:relative;
+}
+.work-item:last-child{ border-bottom: 1px solid var(--line); }
+.work-item:hover{ padding-left: 20px; background: rgba(243,225,211,0.04); }
+
+.work-index{ font-family: var(--mono); color: var(--gold); font-size: 0.85rem; transition: color 0.3s; }
+.work-item:hover .work-index { color: var(--gold-bright); }
+
+.work-info h3{
+  font-family: var(--display); font-weight:600;
+  font-size: clamp(1.3rem, 2.6vw, 1.9rem);
+  transition: color 0.3s ease, transform 0.3s ease;
+  transform-origin: left center;
+}
+.work-item:hover .work-info h3{ color: var(--gold-bright); transform: scale(1.01); }
+.work-info .work-tags{
+  margin-top: 8px; font-family: var(--mono); font-size: 0.7rem;
+  letter-spacing: 0.06em; color: var(--cream-dim); text-transform:uppercase;
+}
+
+.work-arrow{
+  font-family: var(--display); font-size: 1.6rem; color: var(--cream-dim);
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), color 0.4s ease;
+}
+.work-item:hover .work-arrow{ transform: translateX(6px) rotate(-45deg); color: var(--gold); }
+
+/* ============================================
+   FAQ — acordeón
+   ============================================ */
+.faq-list{ border-top: 1px solid var(--line); }
+.faq-item{ border-bottom: 1px solid var(--line); }
+
+.faq-item summary{
+  list-style:none;
+  display:flex; align-items:center; justify-content:space-between; gap: 20px;
+  padding: 28px 0;
+  cursor:pointer;
+  font-family: var(--display); font-size: clamp(1.05rem, 2vw, 1.35rem);
+  font-weight: 500;
+}
+.faq-item summary::-webkit-details-marker{ display:none; }
+
+.faq-icon{
+  flex-shrink:0; width: 26px; height:26px; position:relative;
+}
+.faq-icon::before, .faq-icon::after{
+  content:''; position:absolute; background: var(--gold);
+  transition: transform 0.35s ease;
+}
+.faq-icon::before{ top:50%; left:0; width:100%; height:1.5px; transform: translateY(-50%); }
+.faq-icon::after{ left:50%; top:0; width:1.5px; height:100%; transform: translateX(-50%); }
+.faq-item[open] .faq-icon::after{ transform: translateX(-50%) rotate(90deg); opacity:0; }
+
+.faq-panel{
+  overflow:hidden;
+  max-height:0;
+  transition: max-height 0.4s ease;
+}
+.faq-item[open] .faq-panel{ max-height: 240px; }
+.faq-panel p{
+  padding-bottom: 30px; color: var(--cream-dim); max-width: 62ch;
+}
+
+/* ============================================
+   CONTACT
+   ============================================ */
+.contact{ background: var(--black-soft); border-top: 1px solid var(--line); }
+.contact-inner{ text-align:center; }
+.contact h2{
+  font-family: var(--display); font-weight:600;
+  font-size: clamp(2.2rem, 7vw, 5rem);
+  line-height: 1.02;
+}
+.contact h2 em{ font-style:italic; color: var(--gold-bright); font-weight:400; }
+.contact p{ margin-top: 22px; color: var(--cream-dim); }
+
+.contact-mail{
+  display:inline-block; margin-top: 40px;
+  font-family: var(--mono); font-size: clamp(1rem, 2.4vw, 1.3rem);
+  color: var(--gold);
+  border-bottom: 1px solid var(--gold);
+  padding-bottom: 6px;
+  transition: color 0.3s ease, border-color 0.3s ease, transform 0.3s ease;
+}
+.contact-mail:hover{ color: var(--gold-bright); border-color: var(--gold-bright); transform: scale(1.04); }
+
+.social-row{
+  margin-top: 56px;
+  display:flex; justify-content:center; gap: 32px;
+  flex-wrap:wrap;
+}
+.social-row a{
+  font-family: var(--mono); font-size: 0.75rem; letter-spacing: 0.1em;
+  text-transform:uppercase; color: var(--cream-dim);
+  transition: color 0.3s ease, transform 0.3s ease;
+  display: inline-block;
+}
+.social-row a:hover{ color: var(--gold-bright); transform: translateY(-2px); }
+
+/* ============================================
+   FOOTER
+   ============================================ */
+footer{
+  padding: 32px var(--pad);
+  display:flex; justify-content:space-between; align-items:center;
+  font-family: var(--mono); font-size: 0.68rem; letter-spacing: 0.06em;
+  color: var(--cream-dim); border-top: 1px solid var(--line);
+  flex-wrap:wrap; gap: 12px;
+}
+
+/* ============================================
+   SCROLL-TO-TOP
+   ============================================ */
+.to-top{
+  position: fixed; bottom: 28px; right: 28px; z-index: 400;
+  width: 44px; height:44px; border-radius:50%;
+  background: var(--gold); color: var(--black);
+  display:flex; align-items:center; justify-content:center;
+  font-size: 1.1rem; font-weight: bold;
+  opacity:0; pointer-events:none; transform: translateY(10px);
+  transition: opacity 0.3s ease, transform 0.3s ease, background-color 0.3s;
+  border:none; cursor:pointer;
+}
+.to-top:hover { background: var(--gold-bright); }
+.to-top.show{ opacity:1; pointer-events:auto; transform: translateY(0); }
+
+/* ============================================
+   RESPONSIVE
+   ============================================ */
+@media (max-width: 760px){
+  .nav-desktop{ display:none; }
+  .burger{ display:block; }
+  .stat-row{ grid-template-columns: 1fr; gap: 18px; }
+  .work-item{ grid-template-columns: 36px 1fr auto; }
+}
+</style>
+</head>
+<body>
+
+<div class="grain" aria-hidden="true"></div>
+
+<header class="site-header" id="siteHeader">
+  <a href="#inicio" class="logo">KAIZEEN<span>.</span></a>
+
+  <nav>
+    <ul class="nav-desktop">
+      <li><a href="#inicio" class="nav-link">Inicio</a></li>
+      <li><a href="#sobre-mi" class="nav-link">Sobre mí</a></li>
+      <li><a href="#trabajos" class="nav-link">Trabajos</a></li>
+      <li><a href="#faq" class="nav-link">FAQ</a></li>
+      <li><a href="#contacto" class="nav-link">Contacto</a></li>
+    </ul>
+  </nav>
+
+  <button class="burger" id="burgerBtn" aria-label="Abrir menú" aria-expanded="false" aria-controls="navMobile">
+    <span></span><span></span><span></span>
+  </button>
+</header>
+
+<nav class="nav-mobile" id="navMobile">
+  <a href="#inicio" class="nav-link-mobile">Inicio</a>
+  <a href="#sobre-mi" class="nav-link-mobile">Sobre mí</a>
+  <a href="#trabajos" class="nav-link-mobile">Trabajos</a>
+  <a href="#faq" class="nav-link-mobile">FAQ</a>
+  <a href="#contacto" class="nav-link-mobile">Contacto</a>
+</nav>
+
+<section class="hero" id="inicio">
+  <canvas id="droplet-canvas" aria-hidden="true"></canvas>
+
+  <div class="hero-content wrap" style="padding-left:0; padding-right:0;">
+    <p class="eyebrow">KAIZEEN S.A.S. — Bogotá, Colombia</p>
+    <h1>Historias que se <em>sienten</em><br>antes de entenderse.</h1>
+    <p class="hero-sub">
+      Dirección audiovisual, fotografía y contenido para marcas que quieren
+      verse — y sentirse — distintas. Producción multimedia con ojo de
+      creadora y mente de estratega.
+    </p>
+    <div class="hero-actions">
+      <a href="#trabajos" class="btn-gold">Ver trabajos</a>
+      <a href="#contacto" class="link-ghost">Hablemos de tu proyecto</a>
+    </div>
+  </div>
+
+  <div class="hero-meta">
+    REC ● 00:00:24<br>
+    f/1.8 — ISO 400
+  </div>
+</section>
+
+<section class="about" id="sobre-mi">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <p class="section-tag">Sobre mí</p>
+      <h2>Detrás y delante de cámara.</h2>
+    </div>
+
+    <div class="about-grid">
+      <div class="about-frame reveal">
+        <div class="ph">[ Tu foto aquí ]<br>Sugerido: retrato 4:5, luz cálida</div>
+      </div>
+
+      <div class="about-text reveal">
+        <p>
+          Soy <strong>Isa</strong>, productora multimedia y fundadora de
+          <strong>KAIZEEN S.A.S.</strong> Trabajo en el cruce entre la imagen
+          y la estrategia: dirijo, filmo, edito y pienso cada pieza de
+          contenido como una historia completa, no solo como una entrega.
+        </p>
+        <p>
+          Vengo de la Tecnología en Producción Multimedia del SENA, y desde
+          ahí he construido un flujo de trabajo propio que va de la idea al
+          guion técnico, del rodaje a la edición fina, y de ahí a una pieza
+          lista para redes que realmente retiene a quien la ve.
+        </p>
+        <p>
+          Creo en el contenido que no se siente fabricado — uno que conserva
+          la textura de lo real aunque esté perfectamente construido.
+        </p>
+
+        <div class="skills-row">
+          <span class="skill-chip">Dirección audiovisual</span>
+          <span class="skill-chip">Fotografía</span>
+          <span class="skill-chip">Edición — Premiere</span>
+          <span class="skill-chip">Color — Lightroom</span>
+          <span class="skill-chip">UGC</span>
+          <span class="skill-chip">CapCut</span>
+          <span class="skill-chip">Estrategia de contenido</span>
+        </div>
+
+        <div class="stat-row">
+          <div class="stat">
+            <b>360°</b>
+            <span>De la idea a la entrega</span>
+          </div>
+          <div class="stat">
+            <b>Multi</b>
+            <span>Foto · Video · UGC</span>
+          </div>
+          <div class="stat">
+            <b>BOG</b>
+            <span>Trabajo local y remoto</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="trabajos">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <p class="section-tag">Trabajos</p>
+      <h2>Selección de proyectos</h2>
+      <p>Una muestra de piezas audiovisuales, fotografía y contenido para marca. Cada proyecto reemplázalo con tu portafolio real, enlace de video o galería.</p>
+    </div>
+
+    <div class="work-list reveal">
+
+      <a class="work-item" href="#" target="_blank" rel="noopener">
+        <span class="work-index">01</span>
+        <div class="work-info">
+          <h3>La Juega Mondialista — Kauman</h3>
+          <p class="work-tags">Campaña · Dirección · Edición</p>
+        </div>
+        <span class="work-arrow">↗</span>
+      </a>
+
+      <a class="work-item" href="#" target="_blank" rel="noopener">
+        <span class="work-index">02</span>
+        <div class="work-info">
+          <h3>Spot promocional — Artista musical</h3>
+          <p class="work-tags">Guion técnico · Rodaje · Color</p>
+        </div>
+        <span class="work-arrow">↗</span>
+      </a>
+
+      <a class="work-item" href="#" target="_blank" rel="noopener">
+        <span class="work-index">03</span>
+        <div class="work-info">
+          <h3>Serie UGC — Depilación láser</h3>
+          <p class="work-tags">Guion · Retención · Social</p>
+        </div>
+        <span class="work-arrow">↗</span>
+      </a>
+
+      <a class="work-item" href="#" target="_blank" rel="noopener">
+        <span class="work-index">04</span>
+        <div class="work-info">
+          <h3>Sesión editorial — TFP</h3>
+          <p class="work-tags">Fotografía · Dirección de arte</p>
+        </div>
+        <span class="work-arrow">↗</span>
+      </a>
+
+    </div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <p class="section-tag">Preguntas frecuentes</p>
+      <h2>Antes de escribirme</h2>
+    </div>
+
+    <div class="faq-list reveal">
+
+      <details class="faq-item" name="faq">
+        <summary>
+          ¿Qué tipo de proyectos haces?
+          <span class="faq-icon" aria-hidden="true"></span>
+        </summary>
+        <div class="faq-panel">
+          <p>Dirección audiovisual, fotografía de producto y retrato, edición de video para redes, y creación de contenido UGC para marcas. Desde una pieza suelta hasta una campaña completa.</p>
+        </div>
+      </details>
+
+      <details class="faq-item" name="faq">
+        <summary>
+          ¿Trabajas fuera de Bogotá?
+          <span class="faq-icon" aria-hidden="true"></span>
+        </summary>
+        <div class="faq-panel">
+          <p>Sí. La producción en sitio se coordina con disponibilidad y desplazamiento; la edición, dirección de guion y estrategia de contenido las hago de forma remota para cualquier ciudad.</p>
+        </div>
+      </details>
+
+      <details class="faq-item" name="faq">
+        <summary>
+          ¿Cómo es tu proceso de trabajo?
+          <span class="faq-icon" aria-hidden="true"></span>
+        </summary>
+        <div class="faq-panel">
+          <p>Empieza con un brief y referencias, sigue con guion técnico y plan de rodaje, luego producción, y cierra con edición y entrega en los formatos que tu canal necesite.</p>
+        </div>
+      </details>
+
+      <details class="faq-item" name="faq">
+        <summary>
+          ¿Cuánto tiempo toma una entrega?
+          <span class="faq-icon" aria-hidden="true"></span>
+        </summary>
+        <div class="faq-panel">
+          <p>Depende del alcance: una pieza UGC puede estar lista en días; una campaña con varias entregas suele tomar entre una y tres semanas. Lo defino contigo al cotizar.</p>
+        </div>
+      </details>
+
+      <details class="faq-item" name="faq">
+        <summary>
+          ¿Cómo cotizas un proyecto?
+          <span class="faq-icon" aria-hidden="true"></span>
+        </summary>
+        <div class="faq-panel">
+          <p>Según el tipo de pieza, cantidad de entregables, tiempo de producción y uso que tendrá el contenido. Escríbeme contándome tu idea y te respondo con una propuesta clara.</p>
+        </div>
+      </details>
+
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contacto">
+  <div class="wrap contact-inner reveal">
+    <h2>Hagamos algo <em>memorable</em>.</h2>
+    <p>Cuéntame tu idea y construyamos la pieza que tu marca necesita.</p>
+
+    <a href="mailto:hola@kaizeen.studio" class="contact-mail">hola@kaizeen.studio</a>
+
+    <div class="social-row">
+      <a href="#" target="_blank" rel="noopener">Instagram</a>
+      <a href="#" target="_blank" rel="noopener">Behance</a>
+      <a href="#" target="_blank" rel="noopener">WhatsApp</a>
+      <a href="#" target="_blank" rel="noopener">LinkedIn</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span>© <span id="year"></span> KAIZEEN S.A.S.</span>
+  <span>Diseño &amp; código — Bogotá, Colombia</span>
+</footer>
+
+<button class="to-top" id="toTop" aria-label="Volver arriba">↑</button>
+
+<script>
+/* ============================================
+   AÑO DINÁMICO
+   ============================================ */
+document.getElementById('year').textContent = new Date().getFullYear();
+
+/* ============================================
+   HEADER ON SCROLL + TO-TOP BUTTON
+   ============================================ */
+const header = document.getElementById('siteHeader');
+const toTopBtn = document.getElementById('toTop');
+
+window.addEventListener('scroll', () => {
+  const scrolled = window.scrollY > 40;
+  header.classList.toggle('scrolled', scrolled);
+  toTopBtn.classList.toggle('show', window.scrollY > 600);
+}, { passive: true });
+
+toTopBtn.addEventListener('click', () => {
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+});
+
+/* ============================================
+   MENÚ HAMBURGUESA (mobile)
+   ============================================ */
+const burgerBtn = document.getElementById('burgerBtn');
+const navMobile = document.getElementById('navMobile');
+
+function closeMobileNav(){
+  navMobile.classList.remove('open');
+  burgerBtn.setAttribute('aria-expanded', 'false');
+  burgerBtn.setAttribute('aria-label', 'Abrir menú');
+  document.body.style.overflow = '';
+}
+function openMobileNav(){
+  navMobile.classList.add('open');
+  burgerBtn.setAttribute('aria-expanded', 'true');
+  burgerBtn.setAttribute('aria-label', 'Cerrar menú');
+  document.body.style.overflow = 'hidden';
+}
+burgerBtn.addEventListener('click', () => {
+  const isOpen = navMobile.classList.contains('open');
+  isOpen ? closeMobileNav() : openMobileNav();
+});
+document.querySelectorAll('.nav-link-mobile').forEach(link => {
+  link.addEventListener('click', closeMobileNav);
+});
+window.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') closeMobileNav();
+});
+
+/* ============================================
+   NAV ACTIVA AL HACER SCROLL (scroll-spy)
+   ============================================ */
+const sections = document.querySelectorAll('section[id]');
+const navLinks = document.querySelectorAll('.nav-link');
+
+const spyObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting){
+      const id = entry.target.getAttribute('id');
+      navLinks.forEach(link => {
+        link.classList.toggle('active', link.getAttribute('href') === '#' + id);
+      });
+    }
+  });
+}, { rootMargin: '-40% 0px -55% 0px' });
+
+sections.forEach(sec => spyObserver.observe(sec));
+
+/* ============================================
+   REVEAL ON SCROLL
+   ============================================ */
+const revealObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting){
+      entry.target.classList.add('in-view');
+      revealObserver.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.15 });
+
+document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+/* ============================================
+   ACORDEÓN FAQ — cierra los demás al abrir uno
+   ============================================ */
+const faqItems = document.querySelectorAll('.faq-item');
+faqItems.forEach(item => {
+  item.addEventListener('toggle', () => {
+    if (item.open){
+      faqItems.forEach(other => {
+        if (other !== item) other.open = false;
+      });
+    }
+  });
+});
+
+/* ============================================
+   GOTAS INTERACTIVAS
+   ============================================ */
+(function(){
+  const canvas = document.getElementById('droplet-canvas');
+  const ctx = canvas.getContext('2d');
+  const heroSection = document.querySelector('.hero');
+  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  let width, height, dpr;
+  let mouse = { x: -9999, y: -9999 };
+  let blobs = [];
+  let rafId = null;
+
+  function resize(){
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    width = heroSection.clientWidth;
+    height = heroSection.clientHeight;
+    canvas.width = width * dpr;
+    canvas.height = height * dpr;
+    canvas.style.width = width + 'px';
+    canvas.style.height = height + 'px';
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+
+  function makeBlobs(){
+    const count = width < 700 ? 6 : 10;
+    blobs = [];
+    for (let i = 0; i < count; i++){
+      blobs.push({
+        x: Math.random() * width,
+        y: Math.random() * height,
+        r: 60 + Math.random() * 90,
+        vx: (Math.random() - 0.5) * 0.35,
+        vy: (Math.random() - 0.5) * 0.35,
+        baseR: 0
+      });
+      blobs[i].baseR = blobs[i].r;
+    }
+  }
+
+  function draw(){
+    ctx.clearRect(0, 0, width, height);
+
+    blobs.forEach(b => {
+      b.x += b.vx;
+      b.y += b.vy;
+
+      if (b.x < -b.r) b.x = width + b.r;
+      if (b.x > width + b.r) b.x = -b.r;
+      if (b.y < -b.r) b.y = height + b.r;
+      if (b.y > height + b.r) b.y = -b.r;
+
+      const dx = mouse.x - b.x;
+      const dy = mouse.y - b.y;
+      const dist = Math.sqrt(dx * dx + dy * dy);
+      const influenceRadius = 280;
+
+      if (dist < influenceRadius){
+        const force = (1 - dist / influenceRadius) * 0.6;
+        b.x -= (dx / (dist || 1)) * force * 5;
+        b.y -= (dy / (dist || 1)) * force * 5;
+        b.r = b.baseR + (1 - dist / influenceRadius) * 35;
+      } else {
+        b.r += (b.baseR - b.r) * 0.08;
+      }
+
+      const grad = ctx.createRadialGradient(b.x, b.y, 0, b.x, b.y, b.r);
+      /* Adaptado sutilmente al tono piel #f3e1d3 con gradientes fluidos */
+      grad.addColorStop(0, 'rgba(243, 225, 211, 0.25)');
+      grad.addColorStop(0.5, 'rgba(243, 225, 211, 0.08)');
+      grad.addColorStop(1, 'rgba(243, 225, 211, 0)');
+
+      ctx.fillStyle = grad;
+      ctx.beginPath();
+      ctx.arc(b.x, b.y, b.r, 0, Math.PI * 2);
+      ctx.fill();
+    });
+
+    rafId = requestAnimationFrame(draw);
+  }
+
+  function onPointerMove(e){
+    const rect = heroSection.getBoundingClientRect();
+    mouse.x = e.clientX - rect.left;
+    mouse.y = e.clientY - rect.top;
+  }
+
+  function onPointerLeave(){
+    mouse.x = -9999;
+    mouse.y = -9999;
+  }
+
+  function init(){
+    resize();
+    makeBlobs();
+    if (rafId) cancelAnimationFrame(rafId);
+    if (!prefersReducedMotion){
+      draw();
+    } else {
+      draw();
+      cancelAnimationFrame(rafId);
+    }
+  }
+
+  window.addEventListener('resize', () => {
+    resize();
+    makeBlobs();
+  });
+
+  heroSection.addEventListener('pointermove', onPointerMove);
+  heroSection.addEventListener('pointerleave', onPointerLeave);
+
+  init();
+})();
+</script>
+
+</body>
+</html>
